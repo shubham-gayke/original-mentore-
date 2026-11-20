@@ -55,6 +55,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 6px 0;
 }
 
 /* =========================================================
@@ -157,6 +158,153 @@ a {
 .nav-links a:hover,
 .nav-links a.active {
     border-bottom: 2px solid #f59e0b;
+}
+
+/* =========================================================
+   SLEEK NAVBAR LMS BUTTON (COMPACT & BEAUTIFUL)
+========================================================= */
+.nav-lms-wrapper {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+.lms-nav-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px 6px 11px;
+    background: linear-gradient(135deg, #181b22 0%, #0d0f13 100%);
+    color: #ffffff !important;
+    font-family: 'Plus Jakarta Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    border: 1.5px solid rgba(254, 165, 1, 0.55);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.lms-nav-cta::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: rotate(25deg);
+    animation: lmsShimmer 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes lmsShimmer {
+    0%, 65% { left: -60%; }
+    100% { left: 160%; }
+}
+
+.lms-nav-cta:hover {
+    transform: translateY(-1.5px);
+    border-color: #fea501;
+    color: #ffffff !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32), 0 0 14px rgba(254, 165, 1, 0.4);
+}
+
+.lms-nav-cta:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.lms-cta-icon {
+    color: #fea501;
+    font-size: 12.5px;
+    transition: transform 0.25s ease;
+}
+
+.lms-nav-cta:hover .lms-cta-icon {
+    transform: rotate(-10deg) scale(1.12);
+}
+
+.lms-cta-label {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.lms-click-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 21, 31, 0.16);
+    border: 1px solid rgba(255, 21, 31, 0.45);
+    color: #ff3b45;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1.5px 5.5px;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+}
+
+.lms-nav-cta:hover .lms-click-pill {
+    background: #ff151f;
+    border-color: #ff151f;
+    color: #ffffff;
+}
+
+.lms-click-dot {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #ff151f;
+    box-shadow: 0 0 5px #ff151f;
+    animation: lmsDotPulse 1.5s infinite;
+}
+
+.lms-nav-cta:hover .lms-click-dot {
+    background: #ffffff;
+    box-shadow: 0 0 5px #ffffff;
+}
+
+@keyframes lmsDotPulse {
+    0%, 100% {
+        transform: scale(0.85);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 1;
+    }
+}
+
+.lms-cta-arrow {
+    font-size: 9.5px;
+    color: rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.lms-nav-cta:hover .lms-cta-arrow {
+    color: #fea501;
+    transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+    .lms-nav-cta {
+        padding: 5px 9px;
+        font-size: 11.5px;
+        gap: 5px;
+    }
+    .lms-click-pill {
+        display: none;
+    }
 }
 
 .hamburger {
